@@ -1,0 +1,57 @@
+# الاعتماديات
+node_modules/
+jspm_packages/
+
+# البناء
+dist/
+build/
+out/
+*.asar
+
+# الكاش
+.cache/
+.npm/
+.eslintcache
+*.tsbuildinfo
+
+# السجلات
+*.log
+logs/
+
+# البيانات الشخصية والنسخ الاحتياطية
+*.json.bak
+mizan_backup_*.json
+mizan_transactions_*.csv
+mizan_person_*.csv
+*.pdf
+userData/
+.config/
+data/
+
+# الأسرار
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+
+# نظام الملفات
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+
+# Temporary / opencode
+.opencode/
+tmp/
+
+.test-profile/
+
+# حزم AppImage تُوزَّع عبر GitHub Releases (>100MB)
+*.AppImage
+
+# حزم التثبيت تُوزَّع عبر GitHub Releases لتفادي حدود رفع Git
+*.deb
+*.rpm
+*.AppImage

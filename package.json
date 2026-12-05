@@ -1,0 +1,73 @@
+{
+  "name": "mizan",
+  "productName": "Mizan",
+  "desktopName": "mizan",
+  "version": "1.0.0",
+  "description": "ميزان — تطبيق سطح مكتب مفتوح المصدر لإدارة الحسابات المالية الشخصية والأشخاص والديون والإحصائيات، مع العمل دون اتصال بالإنترنت.",
+  "main": "electron/main.js",
+  "author": {
+    "name": "محمد (MOOPX)",
+    "url": "https://moopx.netlify.app"
+  },
+  "homepage": "https://moopx.netlify.app",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "test": "node tests/check-project.mjs",
+    "dist": "npm run dist:deb && npm run dist:rpm && npm run dist:appimage",
+    "dist:deb": "electron-builder --linux deb --config builder.deb.json",
+    "dist:rpm": "electron-builder --linux rpm --config builder.rpm.json",
+    "dist:appimage": "electron-builder --linux appimage --config builder.appimage.json",
+    "pack": "electron-builder --dir --config builder.deb.json"
+  },
+  "build": {
+    "appId": "app.mizan.finance",
+    "productName": "Mizan",
+    "copyright": "Copyright © MIZAN — All Rights Reserved.",
+    "files": [
+      "src/index.html",
+      "electron/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Office;Finance",
+      "icon": "assets/icons",
+      "maintainer": "Mizan <mizan@localhost>",
+      "syncDesktopName": true,
+      "artifactName": "mizan_${version}_${arch}.${ext}"
+    },
+    "compression": "normal",
+    "removePackageScripts": true
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mizan",
+    "personal-finance",
+    "finance-manager",
+    "electron",
+    "linux",
+    "arabic",
+    "offline-first"
+  ]
+}

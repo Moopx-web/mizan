@@ -1,0 +1,32 @@
+{
+  "appId": "app.mizan.finance",
+  "productName": "Mizan",
+  "copyright": "Copyright © MIZAN — All Rights Reserved.",
+  "files": [
+    "src/index.html",
+    "electron/**/*",
+    "assets/**/*"
+  ],
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "electronDist": "node_modules/electron/dist",
+  "linux": {
+    "target": [
+      {
+        "target": "deb",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "category": "Office;Finance",
+    "icon": "assets/icons",
+    "maintainer": "Mizan <mizan@localhost>",
+    "syncDesktopName": true,
+    "artifactName": "mizan_${version}_${arch}.${ext}"
+  },
+  "compression": "normal",
+  "removePackageScripts": true
+}

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>seed</title></head><body>
+<script>
+const stores = ['transactions','people','debts','debtPayments','categories','wallets','budgets','recurringTransactions','activityLogs','settings'];
+const req = indexedDB.open('moopx-finance', 1);
+req.onupgradeneeded = () => {
+  const db = req.result;
+  for (const s of stores) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, s === 'settings' ? { keyPath: 'key' } : { keyPath: 'id' });
+};
+req.onsuccess = () => {
+  const db = req.result;
+  const tx = db.transaction('transactions','readwrite');
+  tx.objectStore('transactions').put({ id: 'legacy-tx-1', type: 'income', amount: 77700, currency: 'ILS', categoryId: null, walletId: null, toWalletId: null, personId: null, paymentMethod: 'cash', note: 'legacy', tags: [], date: '2026-12-01', time: '10:00', createdAt: '2026-12-01T10:00:00.000Z', updatedAt: '2026-12-01T10:00:00.000Z' });
+  tx.oncomplete = () => { document.title = 'seeded'; db.close(); };
+};
+</script></body></html>

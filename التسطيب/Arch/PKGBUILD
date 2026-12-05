@@ -1,0 +1,43 @@
+# Maintainer: Mizan contributors <mizan@localhost>
+pkgname=mizan
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="تطبيق سطح مكتب لإدارة الحسابات المالية الشخصية"
+arch=('x86_64')
+# غيّر OWNER إلى اسم حسابك على GitHub قبل النشر
+url="https://github.com/OWNER/Mizan"
+license=('MIT')
+depends=('gtk3' 'nss' 'libxss' 'libxtst' 'at-spi2-core' 'libsecret' 'xdg-utils')
+makedepends=('npm' 'nodejs>=20')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/OWNER/Mizan/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/Mizan-$pkgver"
+  npm install --no-audit --no-fund
+  npm run dist:appimage
+}
+
+package() {
+  cd "$srcdir/Mizan-$pkgver"
+  install -d "$pkgdir/opt/$pkgname"
+  cp -a dist/linux-unpacked/. "$pkgdir/opt/$pkgname/"
+  install -d "$pkgdir/usr/bin"
+  ln -s "/opt/$pkgname/$pkgname" "$pkgdir/usr/bin/$pkgname"
+  install -Dm644 assets/icons/icon.png "$pkgdir/usr/share/pixmaps/$pkgname.png"
+  install -Dm644 assets/icons/icon-256.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/$pkgname.png"
+  install -d "$pkgdir/usr/share/applications"
+  cat > "$pkgdir/usr/share/applications/$pkgname.desktop" <<'EOF'
+[Desktop Entry]
+Name=Mizan
+GenericName=Personal Finance Manager
+Comment=إدارة الحسابات المالية الشخصية
+Exec=/usr/bin/mizan %U
+Terminal=false
+Type=Application
+Icon=mizan
+Categories=Office;Finance;
+StartupWMClass=mizan
+EOF
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
